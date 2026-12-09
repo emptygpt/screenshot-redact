@@ -15,15 +15,17 @@ python3 -m pip install -r requirements.txt
 ## 用法
 
 ```bash
-python3 screenshot_crop.py 输入.png \\
-    --keep 57,147,197,44 \\
-    --keep 57,227,217,45 \\
-    --out 输出.png \\
-    --date 2026-12-07 \\
-    --fill 1e1e1e \\
-    --stamp-corner BR \\
+python3 screenshot_crop.py 输入.png \
+    --keep 57,147,197,44 \
+    --keep 57,227,217,45 \
+    --out 输出.png \
+    --date 2026-12-07 \
+    --fill 1e1e1e \
+    --stamp-corner BR \
     --meta 输出.json
 ```
+
+命令里的 `输入.png`、`输出.png` 是占位名，换成你自己的文件；想先试一遍，可以把 `输入.png` 换成 `samples/01.png`。
 
 `--keep` 可以重复使用，格式是 `X,Y,W,H`：`X,Y` 是矩形左上角的像素坐标，`W,H` 是宽和高。用图片编辑器查看图片尺寸和鼠标位置即可量坐标；坐标原点在图片左上角，向右为 X，向下为 Y。矩形的右边界和下边界分别是 `X+W`、`Y+H`。框只应覆盖准备公开的内容，框外所有原图像素都会被覆盖。
 

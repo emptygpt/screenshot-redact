@@ -50,7 +50,8 @@ def run_one(sm):
     out = HERE / "samples" / f"out_{sm['id']}.png"
     meta = HERE / "samples" / f"out_{sm['id']}.json"
     keeps = [f"{x},{y},{w},{h}" for (x, y, w, h) in sm["keep"]]
-    argv = [str(TOOL), str(inp), "--out", str(out), "--fill", FILL, "--meta", str(meta)]
+    argv = [str(TOOL), str(inp), "--out", str(out), "--fill", FILL, "--meta", str(meta),
+            "--date", "2026-12-07"]
     for k in keeps:
         argv += ["--keep", k]
     proc = subprocess.run([sys.executable] + argv, capture_output=True, text=True)

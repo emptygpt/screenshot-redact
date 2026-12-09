@@ -200,14 +200,18 @@ def main(argv=None):
     try:
         keeps = [parse_keep(k) for k in args.keep]
         fill = parse_hex_color(args.fill)
-        if args.date:
-            parse_date(args.date)
+        date = parse_date(args.date) if args.date else None
     except ValueError as e:
         print(f"参数错误: {e}", file=sys.stderr)
         return 2
 
-    meta = process(args.input, keeps, args.out, date=args.date, fill=args.fill,
-                   stamp_corner=args.stamp_corner, meta_path=args.meta)
+    try:
+        meta = process(args.input, keeps, args.out, date=date, fill=args.fill,
+                       stamp_corner=args.stamp_corner, meta_path=args.meta)
+    except FileNotFoundError as e:
+        print(f"找不到文件: {e.filename or args.input}（README 里的 输入.png 是占位名，请换成你的截图路径）",
+              file=sys.stderr)
+        return 2
 
     print(f"OUT: {args.out}")
     print(f"SIZE: {meta['width']}x{meta['height']}")
